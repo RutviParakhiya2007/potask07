@@ -2,6 +2,8 @@ const express = require("express");
 
 const app = express();
 
+
+
 const users = [
   { id: 1, name: "Arjun", role: "student" },
   { id: 2, name: "Priyesha", role: "mentor" },
@@ -10,8 +12,13 @@ const users = [
   { id: 5, name: "aman", role: "student" }
 ];
 
-app.get("/user/test/:users_id", (req, res) => {
-    console.log("this is req:",req);
+app.get("/", (req, res) => {
+  res.send("Rutvi Parakhiya");
+});
+
+app.get("/user/:test/:users_id", (req, res) => {
+    console.log("this is req:",req.parms);
+    console.log("this is req", req)
   res.status(200).json(users);
 });
 
@@ -26,9 +33,7 @@ app.get("/users/:id", (req, res) => {
   res.status(200).json(user);
 });
 
-app.get("/", (req, res) => {
-  res.send("Express server is running");
-});
+
 
 app.listen(3000, () => {
   console.log("Server started on port 3000");
